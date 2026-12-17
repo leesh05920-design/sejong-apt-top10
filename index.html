@@ -568,6 +568,8 @@ async function init() {
   map = L.map('map', { scrollWheelZoom: false }).setView(GEO.office, 15); tiles(map);
   shopMap = L.map('shopMap', { scrollWheelZoom: false }).setView(GEO.office, 15); tiles(shopMap);
   shopLayer = L.layerGroup().addTo(shopMap);
+  // 목록이 채워지며 지도 칸 크기가 바뀌면 타일을 다시 채움
+  for (const [el, m] of [['#map', map], ['#shopMap', shopMap]]) new ResizeObserver(() => m.invalidateSize()).observe($(el));
 
   $('#period').onclick = e => {
     const p = e.target.dataset.p; if (!p) return;
